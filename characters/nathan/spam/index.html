@@ -1,0 +1,718 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{Title} — instagram</title>
+  <link rel="shortcut icon" href="{Favicon}">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../../shared/style.css">
+  
+</head>
+<body>
+  <!-- Paste your HTML structure elements right here! -->
+
+  <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+  
+<!-- 1. Page container! -->
+  <div class="ig-container">
+<!-- 0.1 Status bar (battery percentage, time, notifications...)! -->
+    <div class="ig-status-bar">
+      <span class="status time">09:41</span>
+      <div class="status icons">
+        <!-- signal icon!-->
+        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+	<path d="M0 0h24v24H0z" fill="none" />
+	<path fill="currentColor" d="M12.896 3.619a.75.75 0 0 1-1.277.787l-.015-.018a.6.6 0 0 0-.154-.116c-.147-.082-.468-.2-1.065-.091c-.408.075-.62.334-.75.667A2.1 2.1 0 0 0 9.5 5.5v1.25a1 1 0 0 0 1 1h.25a1 1 0 0 0 .968-.75h-.468a.75.75 0 1 1 0-1.5h1.25a.75.75 0 0 1 .75.75v.5a2.5 2.5 0 0 1-2.5 2.5h-.25A2.5 2.5 0 0 1 8 6.75V5.459l.004-.08q.005-.1.026-.263c.029-.212.087-.504.209-.814c.245-.627.783-1.396 1.875-1.597c.913-.167 1.592-.008 2.068.258c.23.129.399.275.513.397a2 2 0 0 1 .19.242l.006.01l.003.004zm-8.168-.558c.596-.724 1.772-.302 1.772.636V6.5h.25a.75.75 0 0 1 0 1.5H6.5v.5a.75.75 0 1 1-1.5 0V8H3.203c-1.014 0-1.57-1.18-.926-1.963zM5 6.5V5.09L3.839 6.5zM20 6a1 1 0 0 1 1 1v13a1 1 0 0 1-2 0V7a1 1 0 0 1 1-1m-4 3c.552 0 1 .446 1 .995v10.01c0 .55-.448.995-1 .995c-.553 0-1-.446-1-.995V9.995c0-.55.447-.995 1-.995m-4 3a1 1 0 0 1 1 1v7a1 1 0 1 1-2 0v-7a1 1 0 0 1 1-1m-4 3c.552 0 1 .445 1 .994v4.012A.997.997 0 0 1 8 21c-.553 0-1-.445-1-.994v-4.012A.997.997 0 0 1 8 15m-4 3c.552 0 1 .44 1 .984v1.032A.99.99 0 0 1 4 21c-.553 0-1-.44-1-.984v-1.032A.99.99 0 0 1 4 18" />
+</svg>
+        <!-- battery icon! -->
+        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+	<path d="M0 0h24v24H0z" fill="none" />
+	<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+		<rect width="18" height="12" x="2" y="6" rx="2" />
+		<path d="M20 10h1.5a.5.5 0 0 1 .5.5v3a.5.5 0 0 1-.5.5H20zM7 10v4m4-4v4" />
+	</g>
+</svg>
+      </div>
+    </div>
+<!-- 2. Profile header section -->
+    <header class="ig-header">
+      
+      <!-- Left Column: Username on top, Avatar underneath -->
+      <div class="ig-left-col">
+        <h1 class="ig-username"><strong>4lavrel</strong></h1>
+        <div class="ig-avatar-container">
+          <img src="https://64.media.tumblr.com/f292273cd463d59714a2b81be92774b5/64c5950d0607866e-64/s400x600/c3430cb6c549b37ed0c0d57be53288e5c0382ca2.pnj" alt="{Name}" class="ig-avatar">
+        </div>
+      </div>
+
+      <!-- Right Column: Stats next to the avatar/username area -->
+      <div class="ig-right-col">
+        <div class="ig-stats">
+          <span><strong>42</strong><br> posts</span>
+          <span><strong>5,890</strong><br> followers</span>
+          <span><strong>84</strong><br> following</span>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Bio starts cleanly underneath the avatar & stats -->
+      <div class="ig-bio-row">
+        <div class="ig-bio">
+          daphie🌱<span style="color: #7D7A75">she/her</span><br>
+          8teen | 2601🌸<br>
+autumn girlie & bookworm<br>
+—for friends:<br>
+          <a href="https://silverozy.github.io/the-instagram-pages/daphne/spam/index.html"><span style="color: #7D7A75">aka_l4uri</span></a><br>
+          <!-- Instagram Bio Music Player Pill -->
+    <div class="ig-bio-music-pill" onclick="toggleBioMusic()" id="bioMusicPill">
+      <button class="bio-music-btn" id="bioMusicIconBtn" aria-label="Play or pause music">
+        <!-- Play Icon (Swaps to Pause when playing) -->
+        <svg id="bioMusicSvg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+          <polygon points="5 3 19 12 5 21 5 3"></polygon>
+        </svg>
+      </button>
+      <span class="bio-music-label">Cola, Lana Del Rey</span>
+      
+      <!-- Hidden HTML5 Audio Element -->
+      <audio id="bioAudioPlayer" preload="none">
+        <!-- Replace this URL with your desired MP3 track link -->
+        <source src="https://www.bensound.com/bensound-music/bensound-sunny.mp3" type="audio/mpeg">
+      </audio>
+    </div>
+        </div>
+      </div>
+
+    </header>
+    
+<!-- 0.2 Navigation bar / "Also followed by" -->
+    <div class="ig-mutuals-bar">
+      <!-- The Stacked/Overlapping Profile Pics -->
+      <div class="ig-mutual-avatars">
+        <img src="https://silverozy.github.io/the-instagram-pages/homepage/tae main.png" alt="User 1" class="mutual-pic">
+        <img src="https://silverozy.github.io/the-instagram-pages/homepage/cleo main.png" alt="User 2" class="mutual-pic">
+        <img src="https://silverozy.github.io/the-instagram-pages/homepage/chim main.png" alt="User 3" class="mutual-pic">
+      </div>
+      <!-- The Text description -->
+      <span class="ig-mutuals-text"> 
+        <span class="mutuals-trigger" onclick="openMutualsModal()">Followed by <strong>k_th</strong>, <strong>faulker.cleo</strong> and <strong>15 others</strong></span>
+      </span>
+    </div>
+    <!-- THE LIST OF MUTUALS! -->
+    <!-- The Popup Modal (Hidden by default) -->
+    <div id="mutualsModal" class="ig-modal-overlay" style="display: none;">
+      <div class="ig-modal-box">
+        <div class="ig-modal-header">
+          <h3>Followers</h3>
+          <span class="ig-modal-close" onclick="closeMutualsModal()">&times;</span>
+        </div>
+        <div class="ig-modal-body">
+          <!-- Repeat this block for each mutual user in the list -->
+          <a href="https://silverozy.github.io/the-instagram-pages/taehyung/index.html" class="mutual-item" style="text-decoration: none; color: inherit; display: flex; align-items: center;">
+          <div class="ig-modal-user">
+            <img src="https://silverozy.github.io/the-instagram-pages/homepage/tae main.png" alt="User" class="modal-user-pic">
+            <div class="modal-user-info">
+              <span class="modal-username">k_th</span></a>
+              <span class="modal-user-fullname">idek</span>
+            </div>
+            <button class="modal-follow-btn">Following</button>
+          </div>
+          <a href="https://silverozy.github.io/the-instagram-pages/cleo/index.html" class="mutual-item" style="text-decoration: none; color: inherit; display: flex; align-items: center;">
+          <div class="ig-modal-user">
+            <img src="https://silverozy.github.io/the-instagram-pages/homepage/cleo main.png" alt="User" class="modal-user-pic">
+            <div class="modal-user-info">
+              <span class="modal-username">faulker.cleo</span></a>
+              <span class="modal-user-fullname">shine</span>
+            </div>
+            <button class="modal-follow-btn">Following</button>
+          </div>
+          <a href="https://silverozy.github.io/the-instagram-pages/jimin/index.html" class="mutual-item" style="text-decoration: none; color: inherit; display: flex; align-items: center;">
+          <div class="ig-modal-user">
+            <img src="https://silverozy.github.io/the-instagram-pages/homepage/chim main.png" alt="User" class="modal-user-pic">
+            <div class="modal-user-info">
+              <span class="modal-username">pjm</span></a>
+              <span class="modal-user-fullname">jimin</span>
+            </div>
+            <button class="modal-follow-btn">Following</button>
+          </div>
+          <a href="https://silverozy.github.io/the-instagram-pages/adrielle/index.html" class="mutual-item" style="text-decoration: none; color: inherit; display: flex; align-items: center;">
+          <div class="ig-modal-user">
+            <img src="https://silverozy.github.io/the-instagram-pages/homepage/elle main.png" alt="User" class="modal-user-pic">
+            <div class="modal-user-info">
+              <span class="modal-username">adri.elle</span></a>
+              <span class="modal-user-fullname">elle</span>
+            </div>
+            <button class="modal-follow-btn">Following</button>
+          </div>
+          <a href="https://silverozy.github.io/the-instagram-pages/jungkook/index.html" class="mutual-item" style="text-decoration: none; color: inherit; display: flex; align-items: center;">
+          <div class="ig-modal-user">
+            <img src="https://silverozy.github.io/the-instagram-pages/homepage/jk.png" alt="User" class="modal-user-pic">
+            <div class="modal-user-info">
+              <span class="modal-username">jeon_jk</span></a>
+              <span class="modal-user-fullname">jayK</span>
+            </div>
+            <button class="modal-follow-btn">Following</button>
+          </div>
+          <a href="https://silverozy.github.io/the-instagram-pages/dominic/index.html" class="mutual-item" style="text-decoration: none; color: inherit; display: flex; align-items: center;">
+          <div class="ig-modal-user">
+            <img src="https://silverozy.github.io/the-instagram-pages/homepage/nick main.png" alt="User" class="modal-user-pic">
+            <div class="modal-user-info">
+              <span class="modal-username">dominic.h_</span></a>
+              <span class="modal-user-fullname">nick</span>
+            </div>
+            <button class="modal-follow-btn">Following</button>
+          </div>
+          <a href="https://silverozy.github.io/the-instagram-pages/james/index.html" class="mutual-item" style="text-decoration: none; color: inherit; display: flex; align-items: center;">
+          <div class="ig-modal-user">
+            <img src="https://silverozy.github.io/the-instagram-pages/homepage/james.png" alt="User" class="modal-user-pic">
+            <div class="modal-user-info">
+              <span class="modal-username">jj_holden</span></a>
+              <span class="modal-user-fullname">james</span>
+            </div>
+            <button class="modal-follow-btn">Following</button>
+          </div>
+          <a href="https://silverozy.github.io/the-instagram-pages/asher/index.html" class="mutual-item" style="text-decoration: none; color: inherit; display: flex; align-items: center;">
+          <div class="ig-modal-user">
+            <img src="https://silverozy.github.io/the-instagram-pages/homepage/ash main.png" alt="User" class="modal-user-pic">
+            <div class="modal-user-info">
+              <span class="modal-username">asher.hemsley</span></a>
+              <span class="modal-user-fullname">ash3r</span>
+            </div>
+            <button class="modal-follow-btn">Following</button>
+          </div>
+          <a href="https://silverozy.github.io/the-instagram-pages/avyanna/index.html" class="mutual-item" style="text-decoration: none; color: inherit; display: flex; align-items: center;">
+          <div class="ig-modal-user">
+            <img src="https://silverozy.github.io/the-instagram-pages/homepage/anna main.png" alt="User" class="modal-user-pic">
+            <div class="modal-user-info">
+              <span class="modal-username">jen_vy_nings</span></a>
+              <span class="modal-user-fullname">✶anna✶</span>
+            </div>
+            <button class="modal-follow-btn">Following</button>
+          </div>
+          <a href="https://silverozy.github.io/the-instagram-pages/chelsea/index.html" class="mutual-item" style="text-decoration: none; color: inherit; display: flex; align-items: center;">
+          <div class="ig-modal-user">
+            <img src="https://silverozy.github.io/the-instagram-pages/homepage/chels main.png" alt="User" class="modal-user-pic">
+            <div class="modal-user-info">
+              <span class="modal-username">hackett_chelsea</span></a>
+              <span class="modal-user-fullname">chels🫧🌸</span>
+            </div>
+            <button class="modal-follow-btn">Following</button>
+          </div>
+          <a href="https://silverozy.github.io/the-instagram-pages/nathan/index.html" class="mutual-item" style="text-decoration: none; color: inherit; display: flex; align-items: center;">
+          <div class="ig-modal-user">
+            <img src="https://silverozy.github.io/the-instagram-pages/homepage/nate.png" alt="User" class="modal-user-pic">
+            <div class="modal-user-info">
+              <span class="modal-username">its_nate_</span></a>
+              <span class="modal-user-fullname">nate</span>
+            </div>
+            <button class="modal-follow-btn">Following</button>
+          </div>
+            <a href="https://silverozy.github.io/the-instagram-pages/daphne/spam/index.html" class="mutual-item" style="text-decoration: none; color: inherit; display: flex; align-items: center;">
+          <div class="ig-modal-user">
+            <img src="https://silverozy.github.io/the-instagram-pages/daphne/1000029534.jpg.png" alt="User" class="modal-user-pic">
+            <div class="modal-user-info">
+              <span class="modal-username">aka_l4uri</span></a>
+              <span class="modal-user-fullname">itsdee</span>
+            </div>
+            <button class="modal-follow-btn">Following</button>
+          </div>
+              <a href="https://silverozy.github.io/the-instagram-pages/cleo/spam/index.html" class="mutual-item" style="text-decoration: none; color: inherit; display: flex; align-items: center;">
+          <div class="ig-modal-user">
+            <img src="https://silverozy.github.io/the-instagram-pages/homepage/cleopatra.png" alt="User" class="modal-user-pic">
+            <div class="modal-user-info">
+              <span class="modal-username">cleo__patra_</span></a>
+              <span class="modal-user-fullname">clairebiz</span>
+            </div>
+            <button class="modal-follow-btn">Following</button>
+          </div>
+                <a href="https://silverozy.github.io/the-instagram-pages/taehyung/spam/index.html" class="mutual-item" style="text-decoration: none; color: inherit; display: flex; align-items: center;">
+          <div class="ig-modal-user">
+            <img src="https://silverozy.github.io/the-instagram-pages/homepage/vantae.png" alt="User" class="modal-user-pic">
+            <div class="modal-user-info">
+              <span class="modal-username">vantae</span></a>
+              <span class="modal-user-fullname">thepainter</span>
+            </div>
+            <button class="modal-follow-btn">Following</button>
+          </div>
+                  <a href="https://silverozy.github.io/the-instagram-pages/malakai/index.html" class="mutual-item" style="text-decoration: none; color: inherit; display: flex; align-items: center;">
+          <div class="ig-modal-user">
+            <img src="https://silverozy.github.io/the-instagram-pages/homepage/kai main.png" alt="User" class="modal-user-pic">
+            <div class="modal-user-info">
+              <span class="modal-username">ash.m.kai_</span></a>
+              <span class="modal-user-fullname">mk</span>
+            </div>
+            <button class="modal-follow-btn">Following</button>
+          </div>
+          <!-- Add more users as needed -->
+        </div>
+      </div>
+    </div>
+ <!-- 0.3 Interaction / Action Buttons (Following & Message) -->
+        <div class="ig-action-buttons">
+          <button class="ig-btn ig-btn-following">Following</button>
+          <button class="ig-btn ig-btn-message">Message</button>
+        </div>
+<!-- 3. Highlights section -->
+    <section class="ig-highlights">
+      <div class="ig-highlight-item" onclick="openHighlightModal()">
+        <div class="ig-highlight-ring">
+          <img src="https://silverozy.github.io/the-instagram-pages/daphne/theflower.png?w=150&h=150&fit=crop" alt="Highlight 1">
+        </div>
+        <span class="ig-highlight-title">theflower</span>
+      </div>
+
+      <!-- Highlight 2 -->
+      <div class="ig-highlight-item" onclick="openHighlightModal()">
+        <div class="ig-highlight-ring">
+          <img src="https://silverozy.github.io/the-instagram-pages/daphne/flowerbed.png?w=150&h=150&fit=crop" alt="Highlight 2">
+        </div>
+        <span class="ig-highlight-title">flowerbed</span>
+      </div>
+
+      <!-- Highlight 3 -->
+      <div class="ig-highlight-item" onclick="openHighlightModal()">
+        <div class="ig-highlight-ring">
+          <img src="https://silverozy.github.io/the-instagram-pages/daphne/thebutterfly.png?w=150&h=150&fit=crop" alt="Highlight 3">
+        </div>
+        <span class="ig-highlight-title">thebutterfly</span>
+      </div>
+
+      <!-- Highlight 4 -->
+      <div class="ig-highlight-item" onclick="openHighlightModal()">
+        <div class="ig-highlight-ring">
+          <img src="https://silverozy.github.io/the-instagram-pages/daphne/nature.png?w=150&h=150&fit=crop" alt="Highlight 4">
+        </div>
+        <span class="ig-highlight-title">nature</span>
+      </div>
+    </section>
+
+    <!-- Highlights Story Viewer Modal -->
+<div id="highlightModal" class="ig-story-overlay" style="display: none;">
+  <div class="ig-story-container" onmouseenter="pauseStory()" onmouseleave="resumeStory()">
+    
+    <!-- Top Vignette Gradient -->
+    <div class="ig-story-top-gradient"></div>
+
+    <!-- 1. Dynamic Progress Bars -->
+    <div id="storyProgressBars" class="ig-story-progress-bars"></div>
+
+    <!-- 2. Header matching the screenshot layout -->
+    <div class="ig-story-header">
+      <div class="ig-story-user-row">
+        <img src="{PortraitURL-128}" alt="{Name}" class="story-profile-pic">
+        
+        <div class="story-meta-stack">
+          <!-- Line 1: Author Username + Timestamp -->
+          <div class="story-title-line">
+            <span class="story-username">{Name}</span>
+            <span class="story-time" id="storyTimeLabel">2h</span>
+          </div>
+
+          <!-- Line 2: Repost Icon + Mini Avatar + Original Creator Username -->
+          <a id="storyRepostTag" href="#" target="_blank" class="story-repost-line" style="display: none;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="17 1 21 5 17 9"></polyline>
+              <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+              <polyline points="7 23 3 19 7 15"></polyline>
+              <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+            </svg>
+            <img id="storyRepostAvatar" src="" alt="" class="story-repost-mini-pic">
+            <span id="storyRepostUser">vy_wxyz</span>
+          </a>
+
+          <!-- Line 3: Optional Music Cue -->
+          <div class="story-music-line" id="storyMusicBox" style="display: none;">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+            </svg>
+            <span id="storyMusicText">Artist — Song Title</span>
+          </div>
+        </div>
+      </div>
+      
+      <span class="ig-story-close" onclick="closeHighlightModal()">&times;</span>
+    </div>
+
+    <!-- 3. Full-Bleed Slide Image -->
+    <img id="activeStoryImage" src="" alt="Story content" class="ig-story-image">
+
+    <!-- Tap Zones for Prev / Next Slide -->
+    <div class="story-tap-zone tap-left" onclick="prevSlide()"></div>
+    <div class="story-tap-zone tap-right" onclick="nextSlide()"></div>
+
+    <!-- Bottom Vignette Gradient -->
+    <div class="ig-story-bottom-gradient"></div>
+
+    <!-- 4. Bottom Reply Pill + Heart Toggle + Paper Plane -->
+    <div class="ig-story-footer">
+      <div class="ig-story-reply-box">
+        <input type="text" id="storyReplyInput" placeholder="Send message" onfocus="pauseStory()" onblur="resumeStory()">
+      </div>
+
+      <!-- Like Heart Icon -->
+      <button class="ig-story-icon-btn ig-story-like-btn" id="storyLikeBtn" onclick="toggleStoryLike()" aria-label="Like story">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+        </svg>
+      </button>
+
+      <!-- Paper Plane Send Icon -->
+      <button class="ig-story-icon-btn" onclick="sendStoryMessage()" aria-label="Send message">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+      </button>
+    </div>
+
+  </div>
+</div>
+<!-- 4. Profile Grid Tabs (Posts / Tagged) -->
+    <div class="ig-tabs-bar">
+      <div class="ig-tab active" onclick="switchTab('postsGrid', event)">
+        <!-- Posts / Grid Icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 16 16">
+	<path d="M0 0h16v16H0z" fill="none" />
+	<path fill="currentColor" d="M1 2a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1zm5 0a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zm5 0a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1zM1 7a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1zm5 0a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zm5 0a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1zM1 12a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1zm5 0a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zm5 0a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1z" />
+</svg>
+
+        <span>POSTS</span>
+      </div>
+      <div class="ig-tab" onclick="switchTab('taggedGrid', event)">
+        <!-- Tagged / Person Icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+	<path d="M0 0h24v24H0z" fill="none" />
+	<path fill="currentColor" d="M12 10c1.151 0 2-.848 2-2s-.849-2-2-2c-1.15 0-2 .848-2 2s.85 2 2 2m0 1c-2.209 0-4 1.612-4 3.6v.386h8V14.6c0-1.988-1.791-3.6-4-3.6" />
+	<path fill="currentColor" d="M19 2H5c-1.103 0-2 .897-2 2v13c0 1.103.897 2 2 2h4l3 3l3-3h4c1.103 0 2-.897 2-2V4c0-1.103-.897-2-2-2m-5 15l-2 2l-2-2H5V4h14l.002 13z" />
+</svg>
+
+        <span>TAGGED</span>
+      </div>
+    </div>
+
+    <!-- Posts thumbnail -->
+    <div id="postsGrid" class="ig-post-grid">
+      
+      <!-- Post 1 (With Multi-Photo Stack Icon) -->
+      <div class="ig-grid-item" onclick="openPostModal('post1')">
+        <img src="https://silverozy.github.io/the-instagram-pages/daphne/37.jpg.png.jpg?w=400&h=400&fit=crop" alt="Aesthetic 1">
+        <div class="ig-multiple-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+	<path d="M0 0h24v24H0z" fill="none" />
+	<g fill="currentColor">
+		<path d="M16.5 6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v7.5a3 3 0 0 0 3 3v-6A4.5 4.5 0 0 1 10.5 6z" />
+		<path d="M18 7.5a3 3 0 0 1 3 3V18a3 3 0 0 1-3 3h-7.5a3 3 0 0 1-3-3v-7.5a3 3 0 0 1 3-3z" />
+	</g>
+</svg>
+        </div>
+      </div>
+
+      <!-- Post 2 -->
+<div class="ig-grid-item" onclick="openPostModal('post2')">
+  <img src="https://silverozy.github.io/the-instagram-pages/daphne/36.jpg.png.jpg" alt="Post 2">
+   <div class="ig-multiple-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+	<path d="M0 0h24v24H0z" fill="none" />
+	<g fill="currentColor">
+		<path d="M16.5 6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v7.5a3 3 0 0 0 3 3v-6A4.5 4.5 0 0 1 10.5 6z" />
+		<path d="M18 7.5a3 3 0 0 1 3 3V18a3 3 0 0 1-3 3h-7.5a3 3 0 0 1-3-3v-7.5a3 3 0 0 1 3-3z" />
+	</g>
+</svg>
+        </div>
+</div>
+
+      <!-- Post 3 -->
+<div class="ig-grid-item" onclick="openPostModal('post3')">
+  <img src="https://silverozy.github.io/the-instagram-pages/daphne/35.jpg.png.png" alt="Post 3">
+   <div class="ig-multiple-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+	<path d="M0 0h24v24H0z" fill="none" />
+	<g fill="currentColor">
+		<path d="M16.5 6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v7.5a3 3 0 0 0 3 3v-6A4.5 4.5 0 0 1 10.5 6z" />
+		<path d="M18 7.5a3 3 0 0 1 3 3V18a3 3 0 0 1-3 3h-7.5a3 3 0 0 1-3-3v-7.5a3 3 0 0 1 3-3z" />
+	</g>
+</svg>
+        </div>
+</div>
+      
+
+      <!-- Post 4 -->
+<div class="ig-grid-item" onclick="openPostModal('post4')">
+  <img src="https://silverozy.github.io/the-instagram-pages/daphne/34.jpg.png.png" alt="Post 4">
+   <div class="ig-multiple-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+	<path d="M0 0h24v24H0z" fill="none" />
+	<g fill="currentColor">
+		<path d="M16.5 6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v7.5a3 3 0 0 0 3 3v-6A4.5 4.5 0 0 1 10.5 6z" />
+		<path d="M18 7.5a3 3 0 0 1 3 3V18a3 3 0 0 1-3 3h-7.5a3 3 0 0 1-3-3v-7.5a3 3 0 0 1 3-3z" />
+	</g>
+</svg>
+        </div>
+</div>
+
+      <!-- Post 5 -->
+<div class="ig-grid-item" onclick="openPostModal('post5')">
+  <img src="https://silverozy.github.io/the-instagram-pages/daphne/29.jpg.png.jpg" alt="Post 5">
+   <div class="ig-multiple-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+	<path d="M0 0h24v24H0z" fill="none" />
+	<g fill="currentColor">
+		<path d="M16.5 6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v7.5a3 3 0 0 0 3 3v-6A4.5 4.5 0 0 1 10.5 6z" />
+		<path d="M18 7.5a3 3 0 0 1 3 3V18a3 3 0 0 1-3 3h-7.5a3 3 0 0 1-3-3v-7.5a3 3 0 0 1 3-3z" />
+	</g>
+</svg>
+        </div>
+</div>
+
+      <!-- Post 6 -->
+<div class="ig-grid-item" onclick="openPostModal('post6')">
+  <img src="https://silverozy.github.io/the-instagram-pages/daphne/25.jpg.png.png" alt="Post 6">
+   <div class="ig-multiple-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+	<path d="M0 0h24v24H0z" fill="none" />
+	<g fill="currentColor">
+		<path d="M16.5 6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v7.5a3 3 0 0 0 3 3v-6A4.5 4.5 0 0 1 10.5 6z" />
+		<path d="M18 7.5a3 3 0 0 1 3 3V18a3 3 0 0 1-3 3h-7.5a3 3 0 0 1-3-3v-7.5a3 3 0 0 1 3-3z" />
+	</g>
+</svg>
+        </div>
+</div>
+
+      <!-- Post 7 -->
+<div class="ig-grid-item" onclick="openPostModal('post7')">
+  <img src="https://silverozy.github.io/the-instagram-pages/daphne/23.jpg.png.png" alt="Post 7">
+   <div class="ig-multiple-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+	<path d="M0 0h24v24H0z" fill="none" />
+	<g fill="currentColor">
+		<path d="M16.5 6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v7.5a3 3 0 0 0 3 3v-6A4.5 4.5 0 0 1 10.5 6z" />
+		<path d="M18 7.5a3 3 0 0 1 3 3V18a3 3 0 0 1-3 3h-7.5a3 3 0 0 1-3-3v-7.5a3 3 0 0 1 3-3z" />
+	</g>
+</svg>
+        </div>
+</div>
+
+      <!-- Post 8 -->
+<div class="ig-grid-item" onclick="openPostModal('post8')">
+  <img src="https://silverozy.github.io/the-instagram-pages/daphne/20.jpg.png.jpg" alt="Post 8">
+   <div class="ig-multiple-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+	<path d="M0 0h24v24H0z" fill="none" />
+	<g fill="currentColor">
+		<path d="M16.5 6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v7.5a3 3 0 0 0 3 3v-6A4.5 4.5 0 0 1 10.5 6z" />
+		<path d="M18 7.5a3 3 0 0 1 3 3V18a3 3 0 0 1-3 3h-7.5a3 3 0 0 1-3-3v-7.5a3 3 0 0 1 3-3z" />
+	</g>
+</svg>
+        </div>
+</div>
+
+      <!-- Post 9 -->
+<div class="ig-grid-item" onclick="openPostModal('post9')">
+  <img src="https://silverozy.github.io/the-instagram-pages/daphne/16.jpg.png.png" alt="Post 9">
+   <div class="ig-multiple-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+	<path d="M0 0h24v24H0z" fill="none" />
+	<g fill="currentColor">
+		<path d="M16.5 6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v7.5a3 3 0 0 0 3 3v-6A4.5 4.5 0 0 1 10.5 6z" />
+		<path d="M18 7.5a3 3 0 0 1 3 3V18a3 3 0 0 1-3 3h-7.5a3 3 0 0 1-3-3v-7.5a3 3 0 0 1 3-3z" />
+	</g>
+</svg>
+        </div>
+</div>
+
+      <!-- Post 10 -->
+<div class="ig-grid-item" onclick="openPostModal('post10')">
+  <img src="https://silverozy.github.io/the-instagram-pages/daphne/13.jpg.png.png" alt="Post 10">
+   <div class="ig-multiple-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+	<path d="M0 0h24v24H0z" fill="none" />
+	<g fill="currentColor">
+		<path d="M16.5 6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v7.5a3 3 0 0 0 3 3v-6A4.5 4.5 0 0 1 10.5 6z" />
+		<path d="M18 7.5a3 3 0 0 1 3 3V18a3 3 0 0 1-3 3h-7.5a3 3 0 0 1-3-3v-7.5a3 3 0 0 1 3-3z" />
+	</g>
+</svg>
+        </div>
+</div>
+
+      <!-- Post 11 -->
+<div class="ig-grid-item" onclick="openPostModal('post11')">
+  <img src="https://silverozy.github.io/the-instagram-pages/daphne/12.jpg.png.png" alt="Post 11">
+</div>
+
+      <!-- Post 12 -->
+<div class="ig-grid-item" onclick="openPostModal('post12')">
+  <img src="https://silverozy.github.io/the-instagram-pages/daphne/11.jpg.png.png" alt="Post 12">
+   <div class="ig-multiple-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+	<path d="M0 0h24v24H0z" fill="none" />
+	<g fill="currentColor">
+		<path d="M16.5 6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v7.5a3 3 0 0 0 3 3v-6A4.5 4.5 0 0 1 10.5 6z" />
+		<path d="M18 7.5a3 3 0 0 1 3 3V18a3 3 0 0 1-3 3h-7.5a3 3 0 0 1-3-3v-7.5a3 3 0 0 1 3-3z" />
+	</g>
+</svg>
+        </div>
+</div>
+
+      <!-- Post 13 -->
+<div class="ig-grid-item" onclick="openPostModal('post13')">
+  <img src="https://silverozy.github.io/the-instagram-pages/daphne/9.jpg.png.png" alt="Post 13">
+   <div class="ig-multiple-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+	<path d="M0 0h24v24H0z" fill="none" />
+	<g fill="currentColor">
+		<path d="M16.5 6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v7.5a3 3 0 0 0 3 3v-6A4.5 4.5 0 0 1 10.5 6z" />
+		<path d="M18 7.5a3 3 0 0 1 3 3V18a3 3 0 0 1-3 3h-7.5a3 3 0 0 1-3-3v-7.5a3 3 0 0 1 3-3z" />
+	</g>
+</svg>
+        </div>
+</div>
+
+      <!-- Post 14 -->
+<div class="ig-grid-item" onclick="openPostModal('post14')">
+  <img src="https://silverozy.github.io/the-instagram-pages/daphne/3.jpg.png.png" alt="Post 14">
+  <div class="ig-multiple-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
+	<path d="M0 0h24v24H0z" fill="none" />
+	<g fill="currentColor">
+		<path d="M16.5 6a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v7.5a3 3 0 0 0 3 3v-6A4.5 4.5 0 0 1 10.5 6z" />
+		<path d="M18 7.5a3 3 0 0 1 3 3V18a3 3 0 0 1-3 3h-7.5a3 3 0 0 1-3-3v-7.5a3 3 0 0 1 3-3z" />
+	</g>
+</svg>
+        </div>
+    </div>
+
+    <!-- =========================================
+       POST DETAIL MODAL (LIGHTBOX)
+       ========================================= -->
+    <div id="postModal" class="ig-post-modal-overlay" style="display: none;">
+      <div class="ig-post-modal-container">
+        
+        <!-- Left Side: Image Carousel Area -->
+        <div class="ig-modal-media-pane">
+          <button class="tag-edit-btn"
+        onclick="toggleTagEditMode()">
+  Edit tags
+</button>
+
+<button class="tag-copy-btn"
+        onclick="copyAllPostTags()">
+  Copy tag data
+</button>
+          <img id="modalActiveImage"
+     src=""
+     alt="Post media"
+     onclick="addImageTag(event)">
+          <button class="carousel-nav-btn prev-btn" onclick="prevModalSlide()">&#10094;</button>
+          <div id="modalTagsContainer" class="modal-tags-overlay"></div>
+          <button class="carousel-nav-btn next-btn" onclick="nextModalSlide()">&#10095;</button>
+          <div class="modal-dots" id="modalDotsContainer"></div>
+          <!-- Instagram-style Tag People Toggle Button (Bottom-Left Corner) -->
+          <button class="tag-toggle-btn" onclick="toggleImageTags()" aria-label="Show tagged people">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Right Side: Details, Caption, & Comments Pane -->
+        <div class="ig-modal-sidebar">
+          
+          <!-- Modal Header (Author info) -->
+          <div class="ig-modal-header">
+            <img src="https://silverozy.github.io/the-instagram-pages/daphne/2f383b387b480b0d3070b6a4a6eb340b.jpg.png" alt="{Name}" class="modal-author-pic">
+            <span class="modal-author-name">4lavrel</span>
+            <button class="ig-modal-x" onclick="closePostModal()">&times;</button>
+          </div>
+
+          <!-- Scrollable Content Section (Caption & Comments) -->
+          <div class="ig-modal-scroll-body">
+            
+            <!-- Original Post Caption -->
+            <div class="ig-modal-caption-row">
+              <img src="https://silverozy.github.io/the-instagram-pages/daphne/2f383b387b480b0d3070b6a4a6eb340b.jpg.png" alt="{Name}" class="modal-author-pic">
+              <div class="modal-caption-text">
+                <strong>4lavrel</strong> <span id="modalCaptionContent">long way back home</span>
+                <div class="modal-post-time" id="modalPostTime">2 DAYS AGO</div>
+              </div>
+            </div>
+
+            <div class="ig-modal-divider"></div>
+
+            <!-- Comment Hints / Preview Section -->
+            <div class="ig-modal-comments-list" id="modalCommentsList">
+              <!-- Populated dynamically via JS -->
+            </div>
+
+          </div>
+
+          <!-- Bottom Action Toolbar & Comment Trigger -->
+          <div class="ig-modal-footer">
+            <div class="ig-modal-actions-bar">
+              <div class="left-actions">
+                <button class="action-icon-btn" onclick="toggleModalLike()">
+                  <svg id="modalLikeIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                </button>
+                <button class="action-icon-btn" onclick="openFullCommentsModal()">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                </button>
+              </div>
+              <span class="modal-likes-count" id="modalLikesCount">1,248 likes</span>
+            </div>
+            
+            <!-- Clickable hint to open full comment section -->
+            <div class="view-all-comments-hint" onclick="openFullCommentsModal()">
+              View all 42 comments...
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Tagged Posts Grid (Hidden by default, static placeholders) -->
+    <div id="taggedGrid" class="ig-post-grid" style="display: none;">
+      <div class="ig-grid-item">
+        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400&h=400&fit=crop" alt="Tagged Aesthetic 1">
+      </div>
+    </div>
+<!-- Add this gear button into your header info stack (next to your username/stats) -->
+    <button class="ig-settings-trigger-btn" onclick="openThemeModal()" aria-label="Theme settings">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+      </svg>
+    </button>
+
+    <!-- Theme Switcher Modal Overlay with Backdrop Blur -->
+    <div id="themeModal" class="ig-theme-overlay" style="display: none;">
+      <div class="ig-theme-popup">
+        <div class="ig-theme-popup-header">
+          <h3>Appearance</h3>
+          <span class="ig-theme-close" onclick="closeThemeModal()">&times;</span>
+        </div>
+<!-- Theme Switcher Welcome Overlay (Shows on First Load) -->
+    <div id="themeModal" class="ig-theme-overlay" style="display: flex;">
+      <div class="ig-theme-popup">
+        <div class="ig-theme-popup-header">
+          <h3>Choose Theme</h3>
+          <!-- Optional close 'x' if they want to dismiss it -->
+          <span class="ig-theme-close" onclick="closeThemeModal()">&times;</span>
+        </div>
+        
+        <div class="ig-theme-options-list">
+          <div class="ig-theme-option" onclick="setTheme('light')">
+            <span>☀️ Light Mode</span>
+            <input type="radio" name="themeChoice" id="lightRadio">
+          </div>
+          <div class="ig-theme-option" onclick="setTheme('dark')">
+            <span>🌙 Dark Mode</span>
+            <input type="radio" name="themeChoice" id="darkRadio">
+          </div>
+        </div>
+      </div>
+    </div>
+        
+  <script src="../../../shared/script.js" defer></script>
+
+</body>
+</html>
+
