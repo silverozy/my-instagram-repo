@@ -1,0 +1,1181 @@
+<style>
+    /* Paste your CSS styling rules right here! */
+/* =========================================
+   1. MASTER COLOR & FONT VARIABLES
+   ========================================= */
+:root {
+  --bg-color: #ffffff;
+  --border-color: #dbdbdb;
+  --text-main: #262626;
+  --text-muted: #8e8e8e;
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  margin: 0;
+  padding: 0;
+}
+/* =========================================
+   2. PAGE LAYOUT
+   ========================================= */
+.ig-container {
+  max-width: 935px;
+  margin: 0 auto;
+  padding: 30px 20px;
+}
+/* =========================================
+   0.1 STATUS BAR
+   ========================================= */
+.ig-status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-main);
+  padding: 0 10px 15px 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #efefef;
+}
+
+.status-icons {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+/* =========================================
+   2.1 HEADER & BIO
+   ========================================= */
+.ig-header {
+  display: grid;
+  grid-template-columns: 180px 1fr; /* Left column for avatar/username, right for stats */
+  gap: 15px 30px; /* Row gap and column gap */
+  margin-bottom: 30px;
+}
+
+/* Left Column: Stacks Username above the Avatar */
+.ig-left-col {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.ig-username {
+  font-size: 24px;
+  font-weight: 300;
+  margin: 0;
+}
+
+.ig-avatar {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Right Column: Aligns Stats beside the avatar/username */
+.ig-right-col {
+  display: flex;
+  align-items: center; /* Vertically centers stats with the avatar block */
+}
+
+.ig-stats {
+  display: flex;
+  gap: 40px;
+  font-size: 16px;
+}
+
+/* Bio Row: Spans across the full width, starting right under the avatar */
+.ig-bio-row {
+  grid-column: 1 / -1; 
+  margin-top: 5px;
+}
+
+.ig-bio {
+  font-size: 14px;
+  line-height: 1.5;
+}
+  /* =========================================
+   INSTAGRAM BIO MUSIC PLAYER PILL
+   ========================================= */
+.ig-bio-music-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(128, 128, 128, 0.15); /* Sleek translucent pill background */
+  border: 1px solid rgba(128, 128, 128, 0.25);
+  padding: 5px 12px 5px 8px;
+  border-radius: 20px;
+  cursor: pointer;
+  margin-top: 8px; /* Sits cleanly within your bio text */
+  user-select: none;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.ig-bio-music-pill:hover {
+  background: rgba(128, 128, 128, 0.25);
+  transform: scale(1.02);
+}
+
+.bio-music-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-main);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.bio-music-label {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-main);
+  letter-spacing: -0.1px;
+}
+/* =========================================
+   0.2 MUTUALS / "ALSO FOLLOWED BY" BAR
+   ========================================= */
+.ig-mutuals-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-main);
+  margin-top: 20px; /* Sits nicely right under your bio */
+  padding-bottom: 10px;
+}
+
+/* Container for the mini picture deck */
+.ig-mutual-avatars {
+  display: flex;
+  align-items: center;
+}
+
+/* Sizing the mini pictures to fit tight spaces */
+.ig-mutual-avatars .mutual-pic {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--bg-color); /* Creates a clean white cutout border between overlapping photos */
+}
+
+/* Overlapping logic: Pulls the 2nd and 3rd pictures backward */
+.ig-mutual-avatars .mutual-pic:not(:first-child) {
+  margin-left: -10px; 
+}
+
+.ig-mutuals-text {
+  font-weight: 400;
+  color: var(--text-main);
+}
+
+.ig-mutuals-text strong {
+  font-weight: 600;
+}
+/* =========================================
+   MUTUALS POPUP MODAL STYLES
+   ========================================= */
+.mutuals-trigger {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text-main); /* Default text colour */
+  transition: color 0.2s ease; /* Smoothly transitions the colour change */
+}
+
+.mutuals-trigger:hover {
+  text-decoration: none; /* Explicitly removes any underline */
+  color: var(--text-muted); /* Replaces it with your muted text colour (or any colour you prefer) */
+}
+
+/* Background dark overlay */
+.ig-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* The actual popup box */
+.ig-modal-box {
+  background: var(--bg-color);
+  width: 400px;
+  max-height: 400px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.ig-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-color);
+  font-weight: 600;
+}
+
+.ig-modal-header h3 {
+  margin: 0;
+  font-size: 16px;
+  text-align: center;
+  width: 100%;
+}
+
+.ig-modal-close {
+  font-size: 24px;
+  cursor: pointer;
+  position: absolute;
+  right: 20px;
+}
+
+.ig-modal-body {
+  overflow-y: auto;
+  padding: 8px 16px;
+}
+
+/* Individual user row inside the modal */
+.ig-modal-user {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 0;
+}
+
+.modal-user-pic {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 12px;
+}
+
+.modal-user-info {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  font-size: 14px;
+}
+
+.modal-username {
+  font-weight: 600;
+}
+
+.modal-user-fullname {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.modal-follow-btn {
+  background-color: #efefef;
+  border: none;
+  font-weight: 600;
+  font-size: 12px;
+  padding: 6px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+/* =========================================
+   0.3 INTERACTION / ACTION BUTTONS (THEME ADAPTIVE)
+   ========================================= */
+.ig-action-buttons {
+  display: flex;
+  gap: 8px;
+  padding-bottom: 20px;
+}
+
+.ig-btn {
+  flex: 1; /* Makes both buttons share the row evenly */
+  background-color: var(--card-bg);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 7px 16px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Hover effect */
+.ig-btn:hover {
+  background-color: var(--border-color);
+}
+
+/* Ensure individual modifier classes also use variables instead of hardcoded grey */
+.ig-btn-following,
+.ig-btn-message {
+  background-color: var(--card-bg);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+}
+/* =========================================
+3. THE HIGHLIGHTS
+   ========================================= */
+.ig-highlights {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto; /* Allows horizontal scrolling on smaller screens */
+  padding: 10px 5px 25px 5px;
+  margin-bottom: 10px;
+  scrollbar-width: none; /* Hides scrollbar in Firefox */
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* Hides scrollbar in Chrome, Safari, and Edge */
+.ig-highlights::-webkit-scrollbar {
+  display: none;
+}
+
+.ig-highlight-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  flex-shrink: 0; /* Prevents circles from squishing if there are many */
+}
+
+/* Outer grey border + inner white gap */
+.ig-highlight-ring {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  padding: 3px; /* Creates the white space between the image and the grey ring */
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+.ig-highlight-item:hover .ig-highlight-ring {
+  transform: scale(1.03);
+}
+
+.ig-highlight-ring img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.ig-highlight-title {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-main);
+  max-width: 74px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis; /* Adds "..." if a highlight name is too long */
+  text-align: center;
+}
+/* =========================================
+   STORY & HIGHLIGHT VIEWER (TEMPLATE MATCH)
+   ========================================= */
+.ig-story-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.88);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.ig-story-container {
+  position: relative;
+  width: 375px;
+  max-width: 94vw;
+  height: 667px;
+  max-height: 92vh;
+  background: #111;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+.ig-story-top-gradient {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 115px;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.68), transparent);
+  z-index: 4;
+  pointer-events: none;
+}
+
+.ig-story-bottom-gradient {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 95px;
+  background: linear-gradient(to top, rgba(0,0,0,0.72), transparent);
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* Top Progress Bars */
+.ig-story-progress-bars {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  gap: 4px;
+  z-index: 10;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  background: #ffffff;
+}
+
+/* Header & Inline Repost Row */
+.ig-story-header {
+  position: absolute;
+  top: 20px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  z-index: 10;
+}
+
+.ig-story-user-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.story-profile-pic {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.story-meta-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.story-title-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.story-username {
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+}
+
+.story-time {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+/* Clickable Repost Attribution Row (Matches Screenshot) */
+.story-repost-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.45);
+  transition: opacity 0.2s ease;
+}
+
+.story-repost-line:hover {
+  opacity: 0.8;
+}
+
+.story-repost-mini-pic {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Music Cue Line */
+.story-music-line {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 500;
+  opacity: 0.95;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.45);
+}
+
+.ig-story-close {
+  color: #ffffff;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+/* Image & Tap Navigation */
+.ig-story-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+
+.story-tap-zone {
+  position: absolute;
+  top: 95px;
+  bottom: 70px;
+  width: 35%;
+  z-index: 6;
+  cursor: pointer;
+}
+
+.tap-left { left: 0; }
+.tap-right { right: 0; }
+
+/* Bottom Reply Bar + Heart + Paper Plane */
+.ig-story-footer {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 10;
+}
+
+.ig-story-reply-box {
+  flex: 1;
+  border: 1.5px solid rgba(255, 255, 255, 0.78);
+  border-radius: 22px;
+  padding: 8px 16px;
+  background: transparent;
+}
+
+.ig-story-reply-box input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-size: 13px;
+  font-family: inherit;
+}
+
+.ig-story-reply-box input::placeholder {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.ig-story-icon-btn {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  cursor: pointer;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease;
+}
+
+.ig-story-icon-btn:hover {
+  transform: scale(1.1);
+}
+
+/* Filled Orange-Red Heart State (Matches Screenshot) */
+.ig-story-like-btn.liked svg {
+  fill: #ff5b2e;
+  stroke: #ff5b2e;
+}
+/* =========================================
+   4. PROFILE GRID TABS & POSTS GRID
+   ========================================= */
+.ig-tabs-bar {
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  margin-bottom: 20px;
+}
+
+.ig-tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  height: 52px;
+  cursor: pointer;
+  border-top: 1px solid transparent;
+  margin-top: -1px; /* Overlaps the container border cleanly */
+  transition: color 0.2s ease;
+}
+
+.ig-tab.active {
+  color: var(--text-main);
+  border-top: 1px solid var(--text-main); /* The signature Instagram active top line */
+}
+
+.ig-tab-icon {
+  width: 12px;
+  height: 12px;
+}
+
+/* 3-Column Grid Layout */
+.ig-post-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px; /* Clean spacing between images on desktop */
+}
+
+.ig-grid-item {
+  aspect-ratio: 1 / 1; /* Forces square images like real Instagram */
+  overflow: hidden;
+  background-color: #efefef;
+  position: relative;
+  cursor: pointer;
+}
+
+.ig-grid-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.2s ease;
+}
+
+.ig-grid-item:hover img {
+  transform: scale(1.02);
+}
+
+/* Responsive view for mobile screens */
+@media (max-width: 735px) {
+  .ig-post-grid {
+    gap: 3px; /* Tighter gap on mobile views */
+  }
+}
+/* =========================================
+   THE POSTS
+   =========================================*/
+/* Multi-photo / carousel icon */
+.ig-grid-item {
+  position: relative; /* Essential so absolute positioning stays inside the card */
+}
+
+.ig-multiple-icon {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(2px);
+  border-radius: 4px;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none; /* Ensures clicks pass right through to the card */
+  z-index: 2;
+}
+
+.ig-multiple-icon svg {
+  width: 14px;
+  height: 14px;
+  fill: #ffffff;
+}
+/* =========================================
+   POST DETAIL MODAL STYLES
+   ========================================= */
+.ig-post-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2500;
+  padding: 20px;
+}
+
+.ig-post-modal-container {
+  display: flex;
+  width: 950px;
+  max-width: 100%;
+  height: 600px;
+  max-height: 90vh;
+  background: var(--bg-color);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+}
+
+/* Left Media Carousel Pane */
+.ig-modal-media-pane {
+  flex: 1.3;
+  background: #000;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ig-modal-media-pane img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.carousel-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.8);
+  border: none;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  z-index: 5;
+  transition: background 0.2s;
+}
+
+.carousel-nav-btn:hover { background: #fff; }
+.prev-btn { left: 12px; }
+.next-btn { right: 12px; }
+
+.modal-dots {
+  position: absolute;
+  bottom: 15px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  z-index: 5;
+}
+
+.modal-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.modal-dot.active { background: #fff; }
+
+/* Right Sidebar Pane */
+.ig-modal-sidebar {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-color);
+  border-left: 1px solid var(--border-color);
+  max-width: 400px;
+}
+
+.ig-modal-header {
+  display: flex;
+  align-items: center;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.modal-author-pic {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 12px;
+}
+
+.modal-author-name {
+  font-weight: 600;
+  font-size: 14px;
+  flex-grow: 1;
+}
+
+.ig-modal-x {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: var(--text-main);
+}
+
+/* Scrollable Body (Caption + Comments) */
+.ig-modal-scroll-body {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+.ig-modal-caption-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+
+.modal-caption-text {
+  flex-grow: 1;
+}
+
+.modal-post-time {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 6px;
+  letter-spacing: 0.5px;
+}
+
+.ig-modal-divider {
+  height: 1px;
+  background: var(--border-color);
+  margin: 16px 0;
+}
+
+/* Comment Hints / Preview Rows */
+.modal-comment-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+  font-size: 13px;
+}
+
+.comment-user-pic {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.comment-content {
+  flex-grow: 1;
+}
+
+.comment-time {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  margin-left: 8px;
+}
+
+/* Footer / Actions Bar */
+.ig-modal-footer {
+  padding: 12px 16px;
+  border-top: 1px solid var(--border-color);
+  background: var(--bg-color);
+}
+
+.ig-modal-actions-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.left-actions {
+  display: flex;
+  gap: 14px;
+}
+
+.action-icon-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  transition: opacity 0.2s;
+}
+
+.action-icon-btn:hover { opacity: 0.7; }
+
+.action-icon-btn.liked svg {
+  fill: #ed4956;
+  stroke: #ed4956;
+}
+
+.modal-likes-count {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.view-all-comments-hint {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  cursor: pointer;
+  margin-top: 4px;
+}
+
+.view-all-comments-hint:hover {
+  color: var(--text-main);
+}
+    /* =========================================
+   POST TAGGED PEOPLE OVERLAY STYLES
+   ========================================= */
+.modal-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Floating button in the bottom-left of the image */
+.tag-toggle-btn {
+  position: absolute;
+  bottom: 15px;
+  left: 15px;
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.tag-toggle-btn:hover {
+  background: rgba(0, 0, 0, 0.9);
+  transform: scale(1.05);
+}
+
+/* Container overlaying the photo */
+.modal-tags-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none; /* Allows clicks to pass through unless clicking a tag */
+  display: none; /* Hidden by default until toggled */
+  z-index: 8;
+}
+
+.modal-tags-overlay.active {
+  display: block;
+}
+
+/* Individual floating username pill */
+.image-tag-pill {
+  position: absolute;
+  background: rgba(0, 0, 0, 0.8);
+  color: #fff;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  pointer-events: auto;
+  cursor: pointer;
+  transform: translate(-50%, -100%); /* Centers the tag directly above the coordinate */
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  white-space: nowrap;
+  animation: fadeInTag 0.2s ease;
+}
+
+/* Little downward arrow tip on the tag pill */
+.image-tag-pill::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 4px;
+  border-style: solid;
+  border-color: rgba(0, 0, 0, 0.8) transparent transparent transparent;
+}
+
+@keyframes fadeInTag {
+  from { opacity: 0; transform: translate(-50%, -90%) scale(0.9); }
+  to { opacity: 1; transform: translate(-50%, -100%) scale(1); }
+}
+/* =========================================
+   5. THE TAGGED GRID
+   ========================================= */
+/* =========================================
+   LIGHT & DARK MODE VARIABLES
+   ========================================= */
+:root {
+  --bg-color: #ffffff;
+  --border-color: #dbdbdb;
+  --text-main: #262626;
+  --text-muted: #8e8e8e;
+  --card-bg: #fafafa;
+}
+
+[data-theme="dark"] {
+  --bg-color: #000000;
+  --border-color: #262626;
+  --text-main: #f5f5f5;
+  --text-muted: #a8a8a8;
+  --card-bg: #121212;
+}
+
+/* Settings Gear Trigger Button */
+.ig-settings-trigger-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--text-main);
+  padding: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+  vertical-align: middle;
+  margin-left: 10px;
+}
+
+.ig-settings-trigger-btn:hover {
+  transform: rotate(45deg);
+}
+
+/* Blurred Screen Overlay */
+.ig-theme-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(8px); /* Creates the frosted glass blur effect */
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 3000;
+}
+
+.ig-theme-popup {
+  width: 320px;
+  background: var(--bg-color);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  animation: popUpScale 0.2s ease;
+}
+
+@keyframes popUpScale {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.ig-theme-popup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.ig-theme-popup-header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.ig-theme-close {
+  font-size: 24px;
+  cursor: pointer;
+  line-height: 1;
+  color: var(--text-muted);
+}
+
+.ig-theme-options-list {
+  padding: 8px 0;
+}
+
+.ig-theme-option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.15s ease;
+}
+
+.ig-theme-option:hover {
+  background: rgba(128, 128, 128, 0.1);
+}
+    .tag-edit-btn,
+.tag-copy-btn {
+  position: absolute;
+  right: 15px;
+  z-index: 12;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 12px;
+  background: rgba(0, 0, 0, 0.75);
+  color: white;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.tag-edit-btn {
+  bottom: 15px;
+}
+
+.tag-copy-btn {
+  bottom: 55px;
+}
+
+.tag-edit-btn:hover,
+.tag-copy-btn:hover {
+  background: rgba(0, 0, 0, 0.95);
+}
+
+#modalActiveImage.tag-editing {
+  cursor: crosshair;
+}
+  </style>
