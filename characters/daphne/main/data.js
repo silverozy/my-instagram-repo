@@ -355,7 +355,7 @@ const highlightsData = {
     },
     post11: {
       images: [
-        "https://silverozy.github.io/my-instagram-repo/characters/daphne/main/images/post-4.jpg?w=800&h=800&fit=crop"
+        "https://silverozy.github.io/my-instagram-repo/characters/daphne/main/images/post-4.png?w=800&h=800&fit=crop"
       ],
       imageTags: [
         [ { name: "velvet.nights", x: 50, y: 45 } ]
