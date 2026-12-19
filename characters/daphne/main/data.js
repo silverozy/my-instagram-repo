@@ -244,10 +244,10 @@ const highlightsData = {
     },
     post5: {
       images: [
-        "https://silverozy.github.io/my-instagram-repo/characters/daphne/main/images/10-1.jpg?w=800&h=800&fit=crop",
-          "https://silverozy.github.io/my-instagram-repo/characters/daphne/main/images/10-2.png?w=800&h=800&fit=crop",
-          "https://silverozy.github.io/my-instagram-repo/characters/daphne/main/images/10-3.png?w=800&h=800&fit=crop",
-          "https://silverozy.github.io/my-instagram-repo/characters/daphne/main/images/10-4.jpg?w=800&h=800&fit=crop"
+        "https://silverozy.github.io/my-instagram-repo/characters/daphne/main/images/post-10-1.jpg?w=800&h=800&fit=crop",
+          "https://silverozy.github.io/my-instagram-repo/characters/daphne/main/images/post-10-2.png?w=800&h=800&fit=crop",
+          "https://silverozy.github.io/my-instagram-repo/characters/daphne/main/images/post-10-3.png?w=800&h=800&fit=crop",
+          "https://silverozy.github.io/my-instagram-repo/characters/daphne/main/images/post-10-4.jpg?w=800&h=800&fit=crop"
       ],
       imageTags: [
         [ { name: "velvet.nights", x: 50, y: 45 } ]
@@ -394,7 +394,7 @@ const highlightsData = {
           "https://silverozy.github.io/my-instagram-repo/characters/daphne/main/images/post-2-3.png?w=800&h=800&fit=crop",
           "https://silverozy.github.io/my-instagram-repo/characters/daphne/main/images/post-2-4.png?w=800&h=800&fit=crop",
           "https://silverozy.github.io/my-instagram-repo/characters/daphne/main/images/post-2-5.png?w=800&h=800&fit=crop",
-          "https://silverozy.github.io/my-instagram-repo/characters/daphne/main/images/post-2-.png?w=800&h=800&fit=crop"
+          "https://silverozy.github.io/my-instagram-repo/characters/daphne/main/images/post-2-6.png?w=800&h=800&fit=crop"
       ],
       imageTags: [
         [ { name: "velvet.nights", x: 50, y: 45 } ]
@@ -413,7 +413,7 @@ const highlightsData = {
           "https://silverozy.github.io/my-instagram-repo/characters/daphne/main/images/post-1-2.png?w=800&h=800&fit=crop",
           "https://silverozy.github.io/my-instagram-repo/characters/daphne/main/images/post-1-3.jpg?w=800&h=800&fit=crop",
           "https://silverozy.github.io/my-instagram-repo/characters/daphne/main/images/post-1-4.jpg?w=800&h=800&fit=crop",
-          "https://silverozy.github.io/my-instagram-repo/characters/daphne/main/images/post-1-5.jpg?w=800&h=800&fit=crop"
+          "https://silverozy.github.io/my-instagram-repo/characters/daphne/main/images/post-1-5.jpg?w=800&h=800&fit=crop",
           "https://silverozy.github.io/my-instagram-repo/characters/daphne/main/images/post-1-6.jpg?w=800&h=800&fit=crop"
       ],
       imageTags: [
