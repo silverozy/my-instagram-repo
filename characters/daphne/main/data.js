@@ -51,7 +51,7 @@ const highlightsData = {
         "https://silverozy.github.io/my-instagram-repo/characters/daphne/main/images/post-14-3.png?w=800&h=800&fit=crop",
         "https://silverozy.github.io/my-instagram-repo/characters/daphne/main/images/post-14-4.png?w=800&h=800&fit=crop",
         "https://silverozy.github.io/my-instagram-repo/characters/daphne/main/images/post-14-5.jpg?w=800&h=800&fit=crop",
-        "https://silverozy.github.io/my-instagram-repo/characters/daphne/main/images/post-14-6.pmg?w=800&h=800&fit=crop"
+        "https://silverozy.github.io/my-instagram-repo/characters/daphne/main/images/post-14-6.png?w=800&h=800&fit=crop"
       ],
       // Tagged people coordinates per slide (x and y percentages from top-left)
       imageTags: [
