@@ -1,27 +1,93 @@
 const highlightsData = {
-    travel: [
+    theflower: [
       {
-        image: "https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?w=600&h=900&fit=crop",
-        time: "2h",
-        repostUser: "vy_wxyz",
-        repostAvatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=50&h=50&fit=crop",
-        repostUrl: "https://tumblr.com",
+        image: "https://silverozy.github.io/my-instagram-repo/characters/daphne/main/highlights/highlight-1/1-1.jpg?w=600&h=900&fit=crop",
+        time: "23 June 20##",
         music: null,
         liked: true // Starts with the orange heart active like the screenshot
       },
-      {
-        image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&h=900&fit=crop",
-        time: "14w",
-        repostUser: null,
-        repostAvatar: null,
-        repostUrl: null,
-        music: "Ozzy Osbourne · No More Tears",
+        {
+        image: "https://silverozy.github.io/my-instagram-repo/characters/daphne/main/highlights/highlight-1/1-2.jpg?w=600&h=900&fit=crop",
+        time: "13 July 20##",
+        music: "Ana Mena, Guè · Acquamarina",
+        liked: true // Starts with the orange heart active like the screenshot
+      },
+        {
+        image: "https://silverozy.github.io/my-instagram-repo/characters/daphne/main/highlights/highlight-1/1-3.jpg?w=600&h=900&fit=crop",
+        time: "16 August 20##",
+        music: null,
+        liked: true // Starts with the orange heart active like the screenshot
+      },
+        {
+        image: "https://silverozy.github.io/my-instagram-repo/characters/daphne/main/highlights/highlight-1/1-4.jpg?w=600&h=900&fit=crop",
+        time: "9 September 20##",
+        music: null,
+        liked: true // Starts with the orange heart active like the screenshot
+      },
+        {
+        image: "https://silverozy.github.io/my-instagram-repo/characters/daphne/main/highlights/highlight-1/1-5.jpg?w=600&h=900&fit=crop",
+        time: "12 September 20##",
+        music: "Pink Floyd · Shine On You Crazy Diamond",
         liked: false
+      },
+        {
+        image: "https://silverozy.github.io/my-instagram-repo/characters/daphne/main/highlights/highlight-1/1-1.jpg?w=600&h=900&fit=crop",
+        time: "15 September 20##",
+        music: null,
+        liked: false 
+      },
+        {
+        image: "https://silverozy.github.io/my-instagram-repo/characters/daphne/main/highlights/highlight-1/1-1.jpg?w=600&h=900&fit=crop",
+        time: "04 March 20##",
+        music: "Bruce Springsteen · Sad Eyes",
+        liked: true // Starts with the orange heart active like the screenshot
+      },
+        {
+        image: "https://silverozy.github.io/my-instagram-repo/characters/daphne/main/highlights/highlight-1/1-1.jpg?w=600&h=900&fit=crop",
+        time: "25 April 20##",
+        music: null,
+        liked: true // Starts with the orange heart active like the screenshot
+      },
+        {
+        image: "https://silverozy.github.io/my-instagram-repo/characters/daphne/main/highlights/highlight-1/1-1.jpg?w=600&h=900&fit=crop",
+        time: "3 May 20##",
+        music: "R.E.M. · Shiny Happy People",
+        liked: true // Starts with the orange heart active like the screenshot
+      },
+        {
+        image: "https://silverozy.github.io/my-instagram-repo/characters/daphne/main/highlights/highlight-1/1-1.jpg?w=600&h=900&fit=crop",
+        time: "8 October 20##",
+        music: null,
+        liked: true // Starts with the orange heart active like the screenshot
+      },
+        {
+        image: "https://silverozy.github.io/my-instagram-repo/characters/daphne/main/highlights/highlight-1/1-1.jpg?w=600&h=900&fit=crop",
+        time: "29 October 20##",
+        music: null,
+        liked: true // Starts with the orange heart active like the screenshot
+      },
+        {
+        image: "https://silverozy.github.io/my-instagram-repo/characters/daphne/main/highlights/highlight-1/1-1.jpg?w=600&h=900&fit=crop",
+        time: "23 November 20##",
+        music: "Amelia Moore · see through",
+        liked: true // Starts with the orange heart active like the screenshot
+      },
+        {
+        image: "https://silverozy.github.io/my-instagram-repo/characters/daphne/main/highlights/highlight-1/1-1.jpg?w=600&h=900&fit=crop",
+        time: "31 December 20##",
+        music: "Sheryl Crow · Run, Baby, Run",
+        liked: true // Starts with the orange heart active like the screenshot
+      },
+        {
+        image: "https://silverozy.github.io/my-instagram-repo/characters/daphne/main/highlights/highlight-1/1-1.jpg?w=600&h=900&fit=crop",
+        time: "03 January 20##",
+        music: null,
+        liked: true // Starts with the orange heart active like the screenshot
       }
     ],
-    music: [
+    flowerbed: [
       {
-        image: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=600&h=900&fit=crop",
+        image: "https://silverozy.github.io/my-instagram-repo/characters/daphne/main/highlights/highlight-1/1-1.jpg?w=600&h=900&fit=crop",
         time: "6w",
         repostUser: "vinyl.club",
         repostAvatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop",
@@ -32,7 +98,7 @@ const highlightsData = {
     ],
     coffee: [
       {
-        image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&h=900&fit=crop",
+        image: "https://silverozy.github.io/my-instagram-repo/characters/daphne/main/highlights/highlight-1/1-1.jpg?w=600&h=900&fit=crop",
         time: "3d",
         repostUser: null,
         repostAvatar: null,
